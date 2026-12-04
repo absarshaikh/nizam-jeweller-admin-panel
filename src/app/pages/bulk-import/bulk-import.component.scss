@@ -1,0 +1,180 @@
+.bulk__back {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+}
+
+.bulk__back a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.bulk__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.bulk__lead {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 42rem;
+}
+
+.bulk__panel {
+  margin-bottom: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.bulk__panel h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.bulk__hint {
+  margin: 0 0 0.85rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.bulk__hint code {
+  font-size: 0.78rem;
+  color: var(--gold);
+}
+
+.bulk__file-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bulk__file span {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.bulk__file input {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.bulk__chosen {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.bulk__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bulk__options label {
+  font-size: 0.85rem;
+}
+
+.bulk__options select {
+  display: block;
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  max-width: 20rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: auto;
+}
+
+.bulk__message {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.bulk__message--ok {
+  background: color-mix(in srgb, #2a7 14%, transparent);
+  color: #9f9;
+}
+
+.bulk__message--err {
+  background: color-mix(in srgb, #c44 12%, transparent);
+  color: #fdd;
+}
+
+.bulk__submit {
+  padding: 0.65rem 1.35rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--gold);
+  color: #1a1410;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bulk__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bulk__results {
+  margin-top: 1.5rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.bulk__results h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.bulk__results h3:first-child {
+  margin-top: 0;
+}
+
+.bulk__results ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.bulk__skipped {
+  color: var(--muted);
+}
+
+.bulk__tag {
+  margin-left: 0.35rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.link-btn {
+  margin-left: 0.5rem;
+  border: none;
+  background: none;
+  color: var(--gold);
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: inherit;
+}

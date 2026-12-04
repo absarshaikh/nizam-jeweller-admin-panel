@@ -1,0 +1,25 @@
+<main class="login">
+  <section class="login__card">
+    <p class="login__brand">Nizam Jewelers</p>
+    <h1>Admin</h1>
+    <p class="login__hint">Sign in with your admin PIN to manage store images.</p>
+
+    <form (ngSubmit)="submit()" class="login__form">
+      <label for="pin">Admin PIN</label>
+      <input
+        id="pin"
+        name="pin"
+        type="password"
+        autocomplete="current-password"
+        [(ngModel)]="pin"
+        placeholder="Enter PIN"
+      />
+
+      @if (error()) {
+        <p class="login__error" role="alert">{{ error() }}</p>
+      }
+
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+</main>

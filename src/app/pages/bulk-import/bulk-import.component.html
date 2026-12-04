@@ -1,0 +1,114 @@
+<section class="bulk">
+  <p class="bulk__back">
+    <a routerLink="/admin/catalog">← Back to catalogue</a>
+  </p>
+
+  <h2 class="bulk__title">Bulk import / update</h2>
+  <p class="bulk__lead">
+    Same workflow as the bangle &amp; bracelet import: one <strong>Word file</strong> for names,
+    descriptions, and specs; image folders named by <strong>SKU</strong> with
+    <code>PRES-Y</code>, <code>SIDE-W</code>, <code>TOP-R</code> style filenames.
+  </p>
+
+  <div class="bulk__panel">
+    <h3>Word details (.docx)</h3>
+    <p class="bulk__hint">
+      Each product: <code>Product name (SKU)</code> on its own line, then Metal / Gross Weight /
+      diamond lines and a short description — like your BANGLE / BRACELET docs.
+    </p>
+    <label class="bulk__file">
+      <span>Select .docx</span>
+      <input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" (change)="onDocx($event)" />
+    </label>
+    @if (docxFile(); as f) {
+      <p class="bulk__chosen">{{ f.name }}</p>
+    }
+  </div>
+
+  <div class="bulk__panel">
+    <h3>Images by SKU</h3>
+    <p class="bulk__hint">
+      Either upload a <strong>.zip</strong> where each folder is the SKU (e.g. <code>NNBK1209/</code>),
+      or pick a parent folder on your computer. Image names must include metal and view
+      (yellow <code>Y</code>, white <code>W</code>, rose <code>R</code> + <code>PRES</code> /
+      <code>SIDE</code> / <code>TOP</code>).
+    </p>
+    <div class="bulk__file-row">
+      <label class="bulk__file">
+        <span>Upload .zip</span>
+        <input type="file" accept=".zip,application/zip" (change)="onZip($event)" />
+      </label>
+      <label class="bulk__file">
+        <span>Or choose image folder</span>
+        <input type="file" webkitdirectory multiple (change)="onFolder($event)" />
+      </label>
+    </div>
+    @if (zipFile(); as z) {
+      <p class="bulk__chosen">{{ z.name }}</p>
+    }
+    @if (folderFiles().length) {
+      <p class="bulk__chosen">
+        {{ folderFiles().length }} files from folder
+        <button type="button" class="link-btn" (click)="clearFolder()">Clear</button>
+      </p>
+    }
+  </div>
+
+  <div class="bulk__panel bulk__options">
+    <label>
+      Default category (optional)
+      <select [ngModel]="category()" (ngModelChange)="category.set($event)">
+        <option value="">— None —</option>
+        @for (cat of categories; track cat.id) {
+          <option [value]="cat.id">{{ cat.label }}</option>
+        }
+      </select>
+    </label>
+    <label class="check">
+      <input type="checkbox" [ngModel]="published()" (ngModelChange)="published.set($event)" />
+      Publish new products on the site
+    </label>
+    <label class="check">
+      <input type="checkbox" [ngModel]="updateOnly()" (ngModelChange)="updateOnly.set($event)" />
+      Update existing SKUs only (skip new)
+    </label>
+  </div>
+
+  @if (message()) {
+    <p
+      class="bulk__message"
+      [class.bulk__message--ok]="message()!.type === 'ok'"
+      [class.bulk__message--err]="message()!.type === 'err'"
+    >
+      {{ message()!.text }}
+    </p>
+  }
+
+  <button type="button" class="bulk__submit" (click)="submit()" [disabled]="submitting()">
+    {{ submitting() ? 'Importing…' : 'Run bulk import' }}
+  </button>
+
+  @if (result(); as res) {
+    <div class="bulk__results">
+      @if (res.imported.length) {
+        <h3>Imported ({{ res.imported.length }})</h3>
+        <ul>
+          @for (row of res.imported; track row.sku) {
+            <li>
+              <strong>{{ row.sku }}</strong> — {{ row.name }}
+              <span class="bulk__tag">{{ row.action }}</span>
+            </li>
+          }
+        </ul>
+      }
+      @if (res.skipped.length) {
+        <h3>Skipped ({{ res.skipped.length }})</h3>
+        <ul class="bulk__skipped">
+          @for (row of res.skipped; track row.sku + row.reason) {
+            <li><strong>{{ row.sku }}</strong>: {{ row.reason }}</li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</section>

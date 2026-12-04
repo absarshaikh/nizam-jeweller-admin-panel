@@ -1,0 +1,40 @@
+<div class="shell">
+  <aside class="shell__sidebar">
+    <div class="shell__brand">
+      <span class="shell__logo">N</span>
+      <div>
+        <strong>Nizam Jewelers</strong>
+        <span>Image admin</span>
+      </div>
+    </div>
+
+    <nav class="shell__nav">
+      <a routerLink="/admin/catalog" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Catalogue
+        <span class="badge">{{ items().length }}</span>
+      </a>
+      <a routerLink="/admin/catalog/add" routerLinkActive="active">Add product</a>
+      <a routerLink="/admin/catalog/bulk" routerLinkActive="active">Bulk import</a>
+      <a routerLink="/admin/inquiries" routerLinkActive="active">Enquiries</a>
+    </nav>
+
+    @if (apiConnected) {
+      <p class="shell__api" title="Catalog API used by uploads and bulk import">
+        API<br />
+        <a [href]="apiBaseUrl" target="_blank" rel="noopener noreferrer">{{ apiBaseUrl }}</a>
+      </p>
+    } @else {
+      <p class="shell__api shell__api--demo">Demo mode — set <code>apiBaseUrl</code> in environment.</p>
+    }
+
+    <button type="button" class="shell__logout" (click)="logout()">Sign out</button>
+  </aside>
+
+  <div class="shell__main">
+    <header class="shell__header">
+      <h1>Nizam admin</h1>
+      <p>Catalogue uploads, WhatsApp quote requests, and website contact messages.</p>
+    </header>
+    <router-outlet />
+  </div>
+</div>

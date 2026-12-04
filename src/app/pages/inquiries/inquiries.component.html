@@ -1,0 +1,183 @@
+<section class="inquiries">
+  @if (!apiEnabled) {
+    <div class="inquiries__banner">
+      Set <code>apiBaseUrl</code> in <code>src/environments/environment.ts</code> to your API
+      (e.g. <code>https://nizam-jewellers-api.vercel.app</code>).
+    </div>
+  }
+
+  <div class="inquiries__tabs" role="tablist">
+    <button
+      type="button"
+      role="tab"
+      [class.active]="tab() === 'whatsapp'"
+      (click)="setTab('whatsapp')"
+    >
+      WhatsApp requests
+      <span class="badge">{{ whatsappRequests().length }}</span>
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [class.active]="tab() === 'contact'"
+      (click)="setTab('contact')"
+    >
+      Contact form
+      <span class="badge">{{ contactMessages().length }}</span>
+    </button>
+    <button type="button" class="inquiries__refresh" (click)="reload()" [disabled]="loading()">
+      {{ loading() ? 'Loading…' : 'Refresh' }}
+    </button>
+  </div>
+
+  @if (error()) {
+    <p class="inquiries__error" role="alert">{{ error() }}</p>
+  }
+
+  @if (tab() === 'whatsapp') {
+    <div class="inquiries__toolbar">
+      <label for="status">Status</label>
+      <select
+        id="status"
+        [ngModel]="statusFilter()"
+        (ngModelChange)="onStatusFilterChange($event)"
+      >
+        <option value="all">All</option>
+        <option value="new">New</option>
+        <option value="read">Read</option>
+        <option value="closed">Closed</option>
+      </select>
+    </div>
+
+    @if (!whatsappRequests().length && !loading()) {
+      <div class="inquiries__empty">No WhatsApp requests yet.</div>
+    } @else {
+      <div class="inquiries__list">
+        @for (row of whatsappRequests(); track row.id) {
+          <article class="request" [class.request--new]="row.status === 'new'">
+            <header class="request__head">
+              <div>
+                <span class="request__type">{{ typeLabel(row.type) }}</span>
+                <span class="request__status" [attr.data-status]="row.status">
+                  {{ statusLabel(row.status) }}
+                </span>
+                <h3>
+                  {{
+                    row.type === 'product_inquiry'
+                      ? row.productName || row.name
+                      : row.name
+                  }}
+                </h3>
+                <p class="request__meta">
+                  @if (row.sku) {
+                    <span>SKU {{ row.sku }}</span>
+                  }
+                  @if (row.phone) {
+                    <span>{{ row.phone }}</span>
+                  }
+                  <time>{{ row.createdAt | date : 'medium' }}</time>
+                </p>
+              </div>
+              @if (row.imageUrl) {
+                <a
+                  class="request__thumb"
+                  [href]="row.imageUrl"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <img [src]="row.imageUrl" alt="" loading="lazy" />
+                </a>
+              }
+            </header>
+
+            <div class="request__chips">
+              @if (row.category) {
+                <span>{{ row.category }}</span>
+              }
+              @if (row.color) {
+                <span>{{ row.color }}</span>
+              }
+              @if (row.purity) {
+                <span>{{ row.purity }}</span>
+              }
+              @if (row.diamondType) {
+                <span>{{ row.diamondType }}</span>
+              }
+              @if (row.ringSize) {
+                <span>Size {{ row.ringSize }}</span>
+              }
+            </div>
+
+            @if (row.description) {
+              <p class="request__desc">{{ row.description }}</p>
+            }
+
+            <div class="request__actions">
+              <a
+                class="request__link"
+                [href]="row.whatsappShareUrl"
+                target="_blank"
+                rel="noopener"
+              >
+                Open in WhatsApp
+              </a>
+              @if (row.productUrl) {
+                <a
+                  class="request__link"
+                  [href]="row.productUrl"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Product page
+                </a>
+              }
+              <button
+                type="button"
+                (click)="setRequestStatus(row.id, 'read')"
+                [disabled]="updatingId() === row.id || row.status === 'read'"
+              >
+                Mark read
+              </button>
+              <button
+                type="button"
+                (click)="setRequestStatus(row.id, 'closed')"
+                [disabled]="updatingId() === row.id || row.status === 'closed'"
+              >
+                Close
+              </button>
+              <button type="button" class="request__toggle" (click)="toggleExpand(row.id)">
+                {{ expandedId() === row.id ? 'Hide message' : 'Full message' }}
+              </button>
+            </div>
+
+            @if (expandedId() === row.id) {
+              <pre class="request__message">{{ row.message }}</pre>
+            }
+          </article>
+        }
+      </div>
+    }
+  }
+
+  @if (tab() === 'contact') {
+    @if (!contactMessages().length && !loading()) {
+      <div class="inquiries__empty">No contact messages yet.</div>
+    } @else {
+      <div class="inquiries__list">
+        @for (msg of contactMessages(); track msg.id) {
+          <article class="contact">
+            <h3>{{ msg.subject }}</h3>
+            <p class="contact__from">
+              {{ msg.name }} · {{ msg.email }}
+              @if (msg.phone) {
+                <span> · {{ msg.phone }}</span>
+              }
+            </p>
+            <p class="contact__body">{{ msg.message }}</p>
+            <time>{{ msg.createdAt | date : 'medium' }}</time>
+          </article>
+        }
+      </div>
+    }
+  }
+</section>

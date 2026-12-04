@@ -1,0 +1,117 @@
+<section class="gallery">
+  <div class="gallery__toolbar">
+    <div class="gallery__search">
+      <label for="search">Search</label>
+      <input
+        id="search"
+        type="search"
+        placeholder="Name, SKU, description…"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+      />
+      @if (searchQuery()) {
+        <button type="button" class="gallery__clear" (click)="clearSearch()">Clear</button>
+      }
+    </div>
+
+    <label for="status">Visibility</label>
+    <select
+      id="status"
+      [ngModel]="statusFilter()"
+      (ngModelChange)="statusFilter.set($event)"
+    >
+      <option value="all">All</option>
+      <option value="published">Published</option>
+      <option value="disabled">Disabled / draft</option>
+    </select>
+
+    <label for="filter">Category</label>
+    <select
+      id="filter"
+      [ngModel]="filterCategory()"
+      (ngModelChange)="filterCategory.set($event)"
+    >
+      <option value="all">All categories</option>
+      @for (cat of categories; track cat.id) {
+        <option [value]="cat.id">{{ cat.label }}</option>
+      }
+    </select>
+
+    <a class="gallery__add" routerLink="/admin/catalog/add">+ Add product</a>
+  </div>
+
+  @if (actionError()) {
+    <p class="gallery__error" role="alert">{{ actionError() }}</p>
+  }
+
+  @if (!items().length) {
+    <div class="gallery__empty">
+      <p>No products match your filters.</p>
+      <a routerLink="/admin/catalog/add">Add a product</a>
+    </div>
+  } @else {
+    <p class="gallery__count">{{ items().length }} product{{ items().length === 1 ? '' : 's' }}</p>
+    <div class="gallery__grid">
+      @for (item of items(); track item.id) {
+        <article class="card" [class.card--draft]="!item.published">
+          <div class="card__actions">
+            <a class="card__action card__action--edit" [routerLink]="['/admin/catalog/edit', item.id]">
+              Edit
+            </a>
+            @if (item.published) {
+              <button
+                type="button"
+                class="card__action"
+                (click)="togglePublished(item.id, false)"
+                [disabled]="toggleId() === item.id"
+              >
+                Disable
+              </button>
+            } @else {
+              <button
+                type="button"
+                class="card__action card__action--enable"
+                (click)="togglePublished(item.id, true)"
+                [disabled]="toggleId() === item.id"
+              >
+                Enable
+              </button>
+            }
+            <button
+              type="button"
+              class="card__action card__action--delete"
+              (click)="remove(item.id)"
+              [disabled]="deleteId() === item.id"
+            >
+              Delete
+            </button>
+          </div>
+          @if (item.featured) {
+            <span class="card__badge card__badge--featured">Featured</span>
+          }
+          @if (!item.published) {
+            <span class="card__badge card__badge--draft">Disabled</span>
+          }
+          <img [src]="item.imageUrl" [alt]="item.name" loading="lazy" />
+          <div class="card__body">
+            <p class="card__sku">SKU: {{ item.sku }}</p>
+            <h3>{{ item.name }}</h3>
+            <span class="card__tag">{{ label(item.category) }}</span>
+            @if (item.shortDescription) {
+              <p class="card__short">{{ item.shortDescription }}</p>
+            }
+            <div class="card__meta">
+              @if (item.priceInr !== null) {
+                <span>{{ item.priceInr | currency : 'INR' : 'symbol' : '1.0-0' }}</span>
+              } @else {
+                <span>Price on request</span>
+              }
+              <span>{{ item.metal }} · {{ item.purity }}</span>
+            </div>
+            <time>{{ item.uploadedAt | date : 'medium' }}</time>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

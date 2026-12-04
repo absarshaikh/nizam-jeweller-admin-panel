@@ -103,8 +103,34 @@
   color: var(--muted);
 }
 
+.shell__api {
+  margin: auto 0 1rem;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.shell__api a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.shell__api a:hover {
+  text-decoration: underline;
+}
+
+.shell__api code {
+  font-size: 0.68rem;
+  color: var(--gold);
+}
+
+.shell__api--demo {
+  color: rgba(251, 191, 36, 0.85);
+}
+
 .shell__logout {
-  margin-top: auto;
+  margin-top: 0;
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 8px;
